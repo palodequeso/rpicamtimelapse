@@ -1,0 +1,49 @@
+{
+  "name": "rpi-timelapse-picture-system",
+  "version": "0.0.1",
+  "description": "A timelapse picture system for Raspberry Pi with a React frontend and Express backend. It includes scripts for the raspberrypi and cron reccomendations.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node dist/server.js",
+    "backend:build": "tsc",
+    "backend:watch": "tsc -w",
+    "frontend:build": "webpack",
+    "frontend:watch": "webpack --watch",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@emotion/react": "^11.9.0",
+    "@emotion/styled": "^11.8.1",
+    "@mui/icons-material": "^5.4.4",
+    "@mui/material": "^5.8.1",
+    "@reduxjs/toolkit": "^1.8.0",
+    "@types/express": "^4.17.13",
+    "@types/jest": "^27.4.1",
+    "@types/react": "^17.0.39",
+    "@types/react-dom": "^17.0.13",
+    "@types/react-redux": "^7.1.23",
+    "bcrypt": "^5.0.1",
+    "body-parser": "^1.19.2",
+    "concurrently": "^7.0.0",
+    "css-loader": "^6.7.0",
+    "express": "^4.17.3",
+    "http": "^0.0.1-security",
+    "jest": "^27.5.1",
+    "react": "^17.0.2",
+    "react-dom": "^17.0.2",
+    "react-query": "^3.34.16",
+    "reflect-metadata": "^0.1.13",
+    "sass": "^1.49.9",
+    "sass-loader": "^12.6.0",
+    "style-loader": "^3.3.1",
+    "ts-loader": "^9.2.7",
+    "typescript": "^4.6.2"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.15",
+    "webpack": "^5.70.0",
+    "webpack-cli": "^4.9.2"
+  }
+}

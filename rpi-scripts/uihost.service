@@ -1,0 +1,14 @@
+[Unit]
+Description=RpiTimelapse
+After=network.target
+
+[Service]
+Type=simple
+User=yourusername
+Environment="IMAGES_DIR=/some/pictures/dir"
+ExecStart=/usr/bin/node dist/server.js
+WorkingDirectory=/project/dir/
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
