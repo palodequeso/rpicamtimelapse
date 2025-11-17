@@ -1,0 +1,12 @@
+node_modules
+npm-debug.log
+dist
+.git
+.gitignore
+.vscode
+README.md
+screenshot.png
+TestImages
+rpi-scripts
+*.log
+.DS_Store

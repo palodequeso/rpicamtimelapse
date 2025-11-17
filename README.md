@@ -7,22 +7,31 @@ If you put a Raspberry-Pi and a Raspberry-Pi Camera Module together, you can bui
 - Get a Raspberry-Pi and install their OS, you don't need to have a GUI. I would install SSH for ease, up to you.
     - I used an RPi Zero 2W and a 5MP module. I then bought a simple camera case for the duo. I think in total it was 32 USD.
 - Install a camera module via the ribbon cable.
-- Copy the bash scripts in rpi-scripts onto the operating system somewhere, it can be your home dir. (`captureimages.sh, checkforimagesorreboot.sh, deleteoldimages.sh`)
-- Setup each script
-    - captureimage.sh:
-        - change `LOCAL_DIR` to be where you want the images to be captured to.
-        - change `REMOTE_DIR` to be where you want the images to be read from for the web UI.
-    - checkforimagesorreboot.sh:
-        - change `BASE_DIR` to be where you want to see images coming in, typically the same as `LOCAL_DIR` in captureimages.sh
-    - deleteoldimages.sh
-        - change `TARGET_DIR` to be where you want to check for old images to delete, defaults to 7 days.
-        - Based on the directory/filename structure from captureimages.sh
-- Setup cron, by default I use a 2 minute schedule
+- Copy the bash scripts in rpi-scripts onto the operating system somewhere, it can be your home dir. (`captureimage.sh, checkforimagesorreboot.sh, deleteoldimages.sh, catchupupload.sh, rotatelogs.sh`)
+- Make scripts executable: `chmod +x /some/dir/*.sh`
+- Setup each script:
+    - **captureimage.sh** (captures images with retry logic):
+        - change `LOCAL_DIR` to be where you want the images to be captured to (default: `/var/captures/`)
+        - change `REMOTE_DIR` to be where you want the images to be read from for the web UI (default: `/mnt/share/captures`)
+        - change `LOG_FILE` if you want logs elsewhere (default: `/var/captures/capture.log`)
+    - **catchupupload.sh** (uploads any missed images):
+        - change `LOCAL_DIR` and `REMOTE_DIR` to match captureimage.sh
+        - change `LOG_FILE` if desired (default: `/var/captures/catchup.log`)
+    - **checkforimagesorreboot.sh**:
+        - change `BASE_DIR` to be where you want to see images coming in, typically the same as `LOCAL_DIR` in captureimage.sh
+    - **deleteoldimages.sh**:
+        - change `TARGET_DIR` to be where you want to check for old images to delete, defaults to 7 days
+        - Based on the directory/filename structure from captureimage.sh
+    - **rotatelogs.sh** (prevents log files from growing too large):
+        - change `LOG_DIR` to match your capture directory (default: `/var/captures`)
+- Setup cron, by default I use a 2 minute schedule:
     - `crontab -e`
-    - `*/2 * * * * /some/dir/captureimage.sh >> /some/dir/capture.log 2>&1`
+    - `*/2 * * * * /some/dir/captureimage.sh`
     - `*/10 * * * * /some/dir/checkforimagesorreboot.sh >> /some/dir/rebootcheck.log 2>&1`
-    - `1 1 * * * /some/dir/deleteoldimages.sh >> /some/dir/crondelete.log 2>&1` (NOTE: Only deletes the LOCAL_DIR images, you probably want two of these, one for both the temp image dir where captures go, and the remote image dir where it serves from)
-    - **NOTE: These cron logs will get large over time, we should add a script to truncate over time!**
+    - `0 * * * * /some/dir/catchupupload.sh` (runs hourly to catch up any missed uploads)
+    - `1 1 * * * /some/dir/deleteoldimages.sh >> /some/dir/crondelete.log 2>&1`
+    - `0 2 * * * /some/dir/rotatelogs.sh` (rotates logs daily to prevent disk filling)
+    - **NOTE:** The captureimage.sh script now includes its own logging, so no need to redirect its output in cron
 - Setup web-ui
     - Checkout the repo where you want to serve from.
     - `npm i` in the directory
